@@ -10,6 +10,7 @@ status: active
 ## 2026-12-21
 
 - Discovery now ignores non-positive `recipe_options.ctx_size` values (such as `-1` for automatic sizing) and falls back to `context_length`.
+- Replaced the README DeepWiki badge image with an equivalent shields.io static badge. `deepwiki.com/badge.svg` now returns a Vercel 429 challenge to GitHub's image proxy, so the badge rendered as broken alt text; the link still points to the DeepWiki page.
 
 ## 2026-09-20
 
