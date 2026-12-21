@@ -284,6 +284,21 @@ test("resolveModelInfo: maps labels to v2 capabilities", () => {
   assert.equal(plain.compatibility, undefined);
 });
 
+test("resolveModelInfo: auto ctx_size falls back to context_length", () => {
+  const providerID = Provider.ID.make("lemonade");
+  const info = resolveModelInfo(
+    providerID,
+    model({
+      id: "Qwen4-35B-A3B-GGUF",
+      context_length: 1048576,
+      recipe_options: { ctx_size: -1 },
+    }),
+    {},
+  );
+
+  assert.equal(info.limit.context, 1048576);
+});
+
 test("resolveModelInfo: reasoning label sets the reasoning field", () => {
   const providerID = Provider.ID.make("lemonade");
   const reasoner = resolveModelInfo(

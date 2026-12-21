@@ -35,12 +35,13 @@ Fields the plugin consumes:
 | `cloud_provider`          | `string`   | Cloud provider id on cloud entries.                                                                       |
 | `context_length`          | `number`   | Resolved context window.                                                                                  |
 | `max_output_tokens`       | `number`   | Maximum output tokens, provided by Lemonade since lemonade-sdk/lemonade PR 3568.                          |
-| `recipe_options.ctx_size` | `number`   | Saved per-model context size.                                                                             |
+| `recipe_options.ctx_size` | `number`   | Saved per-model context size; `-1` means automatic.                                                       |
 
 ## Resolution chains
 
-- Context: `recipe_options.ctx_size`, then `context_length`, then `32768`,
-  clamped by `max_context_limit` when set.
+- Context: positive `recipe_options.ctx_size`, then `context_length` (used
+  when `ctx_size` is `-1` or unset), then `32768`, clamped by
+  `max_context_limit` when set.
 - Output: `max_output_tokens`, then `default_output_limit` (`8192`).
 - Name: `name`, then `id`.
 
