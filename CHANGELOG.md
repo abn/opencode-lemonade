@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/abn/opencode-lemonade/compare/v1.1.0...v1.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* ignore non-positive ctx_size in context ([f9cc4a6](https://github.com/abn/opencode-lemonade/commit/f9cc4a67e3588e931f6e57000ac8c40d2d226556))
+
 ## [1.1.0](https://github.com/abn/opencode-lemonade/compare/v1.0.0...v1.1.0) (2026-09-20)
 
 
