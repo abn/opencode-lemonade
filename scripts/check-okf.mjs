@@ -42,14 +42,20 @@ function fail(file, msg) {
 
 for (const file of listMarkdown(docsDir)) {
   const content = readFileSync(file, "utf8");
-  const isRootIndex = relative(docsDir, file) === "index.md";
+  const rel = relative(docsDir, file);
+  const isRootIndex = rel === "index.md";
+  const isReserved =
+    isRootIndex ||
+    rel === "log.md" ||
+    rel.endsWith("/log.md") ||
+    rel.endsWith("/index.md");
   const meta = frontmatter(content);
 
   if (isRootIndex) {
     if (!meta || meta.okf_version !== "0.2") {
       fail(file, "bundle root index.md must declare okf_version: 0.2");
     }
-  } else if (!meta || !meta.type) {
+  } else if (!isReserved && (!meta || !meta.type)) {
     fail(file, "missing non-empty type in frontmatter");
   }
 
