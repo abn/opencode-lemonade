@@ -7,6 +7,10 @@ status: active
 
 # Knowledge log
 
+## 2026-12-21
+
+- Discovery now ignores non-positive `recipe_options.ctx_size` values (such as `-1` for automatic sizing) and falls back to `context_length`.
+
 ## 2026-09-20
 
 - Rewrote the bundle for the OpenCode v2 plugin API: the architecture page now describes `Plugin.define` / `setup` and `ctx.provider.transform` in place of the v1 `config` hook, and records the `opencode-lemonade` plugin id.

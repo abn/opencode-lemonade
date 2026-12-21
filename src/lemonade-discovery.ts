@@ -182,8 +182,10 @@ export function resolveModelInfo(
   opts: LemonadeDiscoveryOptions,
   override?: Record<string, unknown>,
 ): Model.Info {
+  const ctxSize = model.recipe_options?.ctx_size;
   const rawContext =
-    model.recipe_options?.ctx_size || model.context_length || 32768;
+    (ctxSize !== undefined && ctxSize > 0 ? ctxSize : model.context_length) ||
+    32768;
   const contextLimit = opts.max_context_limit
     ? Math.min(rawContext, opts.max_context_limit)
     : rawContext;
